@@ -1,5 +1,5 @@
 """
-Bullion Markets service.
+Traders service.
 
 Endpoints
   GET  /health
@@ -10,7 +10,7 @@ Endpoints
 
 Deploy anywhere (Render/Railway/Fly/VPS). Set BRIDGE_TOKEN to a long random
 string and give the same value to the MT5 agent. CORS is open so your
-GitHub Pages Bullion can call it from the browser.
+GitHub Pages Traders app can call it from the browser.
 """
 from __future__ import annotations
 import os, time
@@ -24,7 +24,7 @@ import brief as briefmod
 import sectors as sectormod
 import options as optionsmod
 
-app = FastAPI(title="Bullion Markets", version="1.0")
+app = FastAPI(title="Traders", version="1.0")
 
 app.add_middleware(
     CORSMiddleware,

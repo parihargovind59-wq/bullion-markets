@@ -1,4 +1,4 @@
-# The Bullion Markets Trader Playbook
+# The Traders Playbook
 
 A complete setup for trading **gold (XAU)** and **NSE equities**, built on the
 tools already in this repository. It covers every topic in the classic
