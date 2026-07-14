@@ -39,6 +39,9 @@ def fetch_candles(symbol: str, years: int) -> List[Dict]:
         r = client.get(YF.format(symbol=symbol),
                        params={"range": rng, "interval": "1d"},
                        headers={"User-Agent": "Mozilla/5.0"})
+        if r.status_code == 404:
+            sys.exit(f"Yahoo has no data for '{symbol}'. Try: GC=F or GLD (gold), "
+                     f"^NSEI (Nifty), RELIANCE.NS (NSE stocks), GOLDBEES.NS (gold ETF in INR).")
         r.raise_for_status()
         res = r.json()["chart"]["result"][0]
     ts = res["timestamp"]
